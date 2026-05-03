@@ -1,0 +1,258 @@
+# =============================================================================
+# Efficient ML Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── PyTorch / 모델 가중치 / 체크포인트 ───────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+*.tflite
+*.coreml
+*.mlmodel
+*.engine
+*.plan
+*.trt
+
+# Framework caches
+.torch_cache/
+.hf_cache/
+.triton_cache/
+.tvm_cache/
+
+# ── HuggingFace / Pretrained models ──────────────────────────────────────────
+.cache/huggingface/
+hub/
+models--*/
+datasets_cache/
+transformers_cache/
+diffusers_cache/
+
+# 로컬에 받은 사전학습 가중치 (LLM·Vision 모두)
+pretrained/
+weights/
+teacher_models/
+student_models/
+quantized_models/
+pruned_models/
+
+# ── 실험 산출물 (각 챕터) ────────────────────────────────────────────────────
+# Ch1: 4대 축 시각화 · Pareto frontier · MLPerf 결과
+# Ch2: Pruning ratio curve · OBD saliency map · LTH winning ticket · N:M speedup
+# Ch3: PTQ vs QAT · GPTQ Hessian · AWQ outlier · INT8/INT4 accuracy table
+# Ch4: KD temperature ablation · Dark Knowledge plot · feature distillation loss
+# Ch5: SVD spectrum · Tucker decomposition · LoRA rank sweep · hybrid recipe
+# Ch6: Standard vs Flash attention 속도 · online softmax · kernel fusion profile
+# Ch7: vLLM throughput · speculative decoding hit rate · mobile latency
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+*.webm
+*.webp
+
+# 훈련/실험 결과
+results/
+outputs/
+logs/
+checkpoints/
+runs/
+wandb/
+mlruns/
+tensorboard/
+tb_logs/
+lightning_logs/
+profiles/
+nsys_reports/
+*.log
+*.csv
+*.tfevents.*
+*.qdrep
+*.nsys-rep
+*.sqlite-journal
+
+# 재현 실험 산출물 (논문별)
+reproductions/lecun1990_obd/*.pt
+reproductions/hassibi1993_obs/*.pt
+reproductions/han2015_deep_compression/*.pt
+reproductions/frankle2019_lottery/*.pt
+reproductions/sanh2020_movement/*.pt
+reproductions/jacob2018_qat/*.pt
+reproductions/frantar2023_gptq/*.pt
+reproductions/lin2023_awq/*.pt
+reproductions/xiao2023_smoothquant/*.pt
+reproductions/dettmers2023_qlora/*.pt
+reproductions/ma2024_bitnet/*.pt
+reproductions/hinton2015_kd/*.pt
+reproductions/romero2015_fitnets/*.pt
+reproductions/zagoruyko2017_at/*.pt
+reproductions/furlanello2018_born_again/*.pt
+reproductions/dao2022_flashattention/*.pt
+reproductions/dao2023_flashattention2/*.pt
+reproductions/kwon2023_vllm/*.pt
+
+# ── Triton / CUDA / 커널 컴파일 캐시 ─────────────────────────────────────────
+.nv_cache/
+.nvidia/
+*.cu.o
+*.cubin
+*.ptx
+.torch_extensions/
+.triton/
+triton_cache/
+
+# Compiled extensions / build artifacts
+*.ninja
+*.ninja_log
+*.ninja_deps
+
+# ── 데이터셋 ─────────────────────────────────────────────────────────────────
+# Calibration / evaluation 데이터
+calibration_data/
+eval_data/
+imagenet/
+c4/
+wikitext/
+*.h5
+*.hdf5
+*.tfrecord
+*.arrow
+*.parquet
+
+# ── ONNX / TVM / Edge deployment 산출물 ──────────────────────────────────────
+*.onnx_data
+onnx_models/
+tvm_models/
+tflite_models/
+coreml_models/
+deploy_packages/
+
+# ── Hyperparameter sweeps ────────────────────────────────────────────────────
+sweeps/
+optuna_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+openai_api_key*
+hf_token*
+wandb_api_key*
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
+
+# data/ 디렉토리 (학습용 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
