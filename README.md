@@ -16,7 +16,7 @@ $$L_{\mathrm{KD}} = T^2 \cdot \mathrm{KL}\bigl( \mathrm{softmax}(z^{\mathrm{T}}/
 
 <br/>
 
-> *INT8 quantization 을 **호출하는 것** 과, $x_q = \mathrm{round}(x/s) + z$ 의 scale $s$ 와 zero-point $z$ 가 absolute-max · percentile · KL divergence minimization 중 어느 calibration 기준에서 유도되는지, **QAT 의 Straight-Through Estimator***
+> *INT8 quantization 을* **호출하는 것** *과,* $x_q = \mathrm{round}(x/s) + z$ *의 scale* $s$ *와 zero-point* $z$ *가 absolute-max · percentile · KL divergence minimization 중 어느 calibration 기준에서 유도되는지,* **QAT 의 Straight-Through Estimator**
 >
 > $$\nabla_w \approx \mathrm{stop\text{-}grad}\bigl(\mathrm{round}(w)\bigr) + w - \mathrm{stop\text{-}grad}(w)$$
 >
